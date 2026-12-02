@@ -1,0 +1,72 @@
+settings:
+  # Logs lifecycle and successful reload summaries without logging individual events.
+  debug: false
+
+block-gravity:
+  enabled: true
+  worlds:
+    # ALL, WHITELIST (enabled-worlds only), or BLACKLIST (all except disabled-worlds).
+    # Match the Bukkit world name. Names are case insensitive.
+    mode: BLACKLIST
+    enabled-worlds: []
+    disabled-worlds:
+      - survival
+  materials:
+    # AUTO detects gravity blocks. WHITELIST uses the supplied blocks.
+    # BLACKLIST excludes the supplied blocks from the automatically detected set.
+    # Use Bukkit names (RED_SAND) or Minecraft keys (minecraft:red_sand).
+    mode: AUTO
+    whitelist: []
+    blacklist: []
+
+fluid-flow:
+  enabled: true
+  worlds:
+    mode: BLACKLIST
+    enabled-worlds: []
+    disabled-worlds:
+      - survival
+  water:
+    enabled: true
+    # true blocks spread in that direction. A blocked downward attempt can end the vanilla spread step.
+    horizontal: true
+    vertical: true
+    worlds:
+      # INHERIT uses fluid-flow.worlds. An explicit mode replaces that world filter.
+      mode: INHERIT
+      enabled-worlds: []
+      disabled-worlds: []
+    materials:
+      # Filters the SOURCE block material. AUTO includes water, waterlogged blocks and aquatic plants.
+      # Example whitelist [WATER] limits blocking to water blocks and leaves waterlogged blocks alone.
+      mode: AUTO
+      whitelist: []
+      blacklist: []
+  lava:
+    enabled: true
+    horizontal: true
+    vertical: true
+    worlds:
+      mode: INHERIT
+      enabled-worlds: []
+      disabled-worlds: []
+    materials:
+      mode: AUTO
+      whitelist: []
+      blacklist: []
+
+messages:
+  # Legacy ampersand color codes are supported. Quote values containing placeholders.
+  prefix: "&8[&bNoGravity&8]"
+  reload: "&aConfiguration successfully reloaded."
+  reload-failed: "&cConfiguration was rejected. See the server console."
+  no-permission: "&cYou do not have permission."
+  usage: "&7Usage: &f/nogravity [help|reload|status [world]|version]"
+  help: "&fAvailable commands"
+  world-not-found: "&cNo loaded world named {world}."
+  no-worlds: "&7No loaded worlds."
+  status: "&b{world} &7| Gravity: &f{gravity} &7| Water: &f{water} &7| Lava: &f{lava}"
+  fluid-status: "{state} (horizontal: {horizontal}, vertical: {vertical})"
+  state-on: "ON"
+  state-off: "OFF"
+  version: "&fNoGravity &b{version}"

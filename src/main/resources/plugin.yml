@@ -1,0 +1,26 @@
+name: NoGravity
+version: '${project.version}'
+main: dev.requlogia.nogravity.NoGravityPlugin
+api-version: '1.21.11'
+description: Configurable block gravity and fluid spread controls.
+commands:
+  nogravity:
+    description: View or manage NoGravity.
+    usage: /nogravity [help|reload|status|version]
+permissions:
+  nogravity.admin:
+    description: Grants all NoGravity administrative permissions.
+    default: op
+    children:
+      nogravity.reload: true
+      nogravity.status: true
+      nogravity.version: true
+  nogravity.reload:
+    description: Reload the configuration.
+    default: op
+  nogravity.status:
+    description: View settings for loaded worlds.
+    default: op
+  nogravity.version:
+    description: View the installed version.
+    default: true
